@@ -102,7 +102,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;letter-spacing:-.01
 @keyframes gira{to{transform:rotate(360deg)}}
 @media(max-width:560px){.sello{width:104px;height:104px}.sello b{font-size:19px}}
 /* cinta */
-.cinta{background:var(--cafe2);color:var(--crema);overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.2deg);margin:10px -10px 0;position:relative;z-index:2}
+.cinta{background:var(--cafe2);color:var(--crema);overflow:hidden;white-space:nowrap;padding:16px 0;margin:0;position:relative;z-index:2}
 .cinta .mov{display:inline-flex;gap:34px;animation:corre 38s linear infinite;font-family:Fraunces,serif;font-size:22px;font-style:italic}
 .cinta span:after{content:"✦";margin-left:34px;color:var(--rosa);font-style:normal;font-size:14px;vertical-align:middle}
 @keyframes corre{to{transform:translateX(-50%)}}
@@ -341,62 +341,93 @@ footer a{color:var(--rosa)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.paso-c,.bento figure{transition:none}}
+/* portada ordenada (17-11) */
+.hero{padding:44px 0 34px}
+.hero:before{right:-260px;top:-300px}
+.hero .wrap{display:block;text-align:center;max-width:980px}
+.hero h1{font-size:clamp(34px,4.8vw,58px);margin:14px auto 14px;max-width:16ch;text-wrap:balance}
+.hero .lead{margin:0 auto;font-size:17px;max-width:44ch}
+.hero .acciones{justify-content:center;margin-top:24px}
+.btn-rosa{background:var(--rosa-o);color:#fff}
+.btn-ln{background:#fff}
+.h-fotos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px auto 0;max-width:720px}
+.h-fotos a{position:relative;display:block;border-radius:24px;overflow:hidden;aspect-ratio:16/11;box-shadow:0 26px 50px -30px rgba(58,36,28,.6);background:#fff}
+.h-fotos img,.h-fotos video{width:100%;height:100%;object-fit:cover}
+.h-fotos span{position:absolute;left:12px;bottom:12px;background:rgba(252,246,240,.94);color:var(--cafe2);font-weight:600;font-size:14px;padding:7px 14px;border-radius:999px}
+.cats{padding:8px 0 6px}
+.cats .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cats a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--linea);border-radius:20px;overflow:hidden;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.cats a:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(58,36,28,.5)}
+.cats img{width:100%;aspect-ratio:1;object-fit:cover}
+.cats span{padding:10px 8px 12px;text-align:center;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:15px;line-height:1.2;color:var(--cafe2)}
+.confia{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-block:22px 40px;padding:16px 18px;background:var(--rosa2);border-radius:20px}
+.confia li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--cafe);line-height:1.3}
+.confia svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--rosa-o);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#opiniones .datos-h{justify-content:center;text-align:center;border-top:0;margin:4px auto 26px;padding-top:0;gap:14px;flex-wrap:nowrap;max-width:620px}#opiniones .datos-h>div{flex:1 1 0;min-width:0}
+@media(max-width:900px){.hero .wrap{display:block}
+ .cats .wrap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;scrollbar-width:none}
+ .cats .wrap::-webkit-scrollbar{display:none}
+ .cats a{flex:0 0 40%;scroll-snap-align:start}
+ .confia{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.hero{padding-top:30px}.hero .acciones{flex-direction:column;align-items:stretch}.hero .acciones .btn{justify-content:center}
+ .h-fotos{gap:10px;margin-top:26px}.h-fotos a{aspect-ratio:4/5;border-radius:18px}.h-fotos video{transform:scale(1.3)}.h-fotos span{font-size:12.5px;left:8px;bottom:8px;padding:6px 10px}
+ .cats a{flex-basis:42%}.cats span{font-size:14px}
+ body .fab{padding:6px}body .fab .fab-txt{display:none}body .fab:after{left:36px;top:6px}}
+/* menú agrupado */
+.menu-movil details{border-bottom:1px solid var(--linea)}
+.menu-movil summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:15px 4px;font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--cafe2)}
+.menu-movil summary::-webkit-details-marker{display:none}
+.menu-movil summary:after{content:"›";font-family:Inter,sans-serif;font-size:22px;color:var(--rosa-o);transition:transform .2s}
+.menu-movil details[open] summary:after{transform:rotate(90deg)}
+.menu-movil details div{display:flex;flex-direction:column;padding:0 0 10px 14px}
+.menu-movil details div a{font-family:Inter,sans-serif;font-size:16px;padding:11px 4px;border-bottom:0;color:var(--cafe)}
+.menu-movil details div a:after{content:none}
+@media(max-width:1100px) and (min-width:901px){.nav{gap:16px;font-size:13.5px}.nav a[href="#"]{display:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="marca" href="#"><img src="assets/logo.jpg" alt="Logo Los Avellanos"><div><b>Los Avellanos</b><small>Panadería &amp; Pastelería</small></div></a>
-  <nav class="nav" aria-label="Secciones"><a href="#tortas">Tortas</a><a href="#sabores-fotos">Sabores</a><a href="#cotiza">Cotiza</a><a href="#vitrina">Vitrina</a><a href="#cafe">Café</a><a href="#nosotros">Nosotros</a><a href="#visitanos">Visítanos</a></nav>
+  <nav class="nav" aria-label="Secciones"><a href="#">Inicio</a><a href="#tortas">Tortas a pedido</a><a href="#vitrina">Panadería y pastelería</a><a href="#cafe">Café</a><a href="#nosotros">Nosotros</a><a href="#visitanos">Contacto</a></nav>
   <div class="lado"><a class="btn btn-wa" aria-label="Escríbenos por WhatsApp" href="https://wa.me/56987037364?text=Hola%20Los%20Avellanos%2C%20vi%20su%20p%C3%A1gina%20web." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span class="wa-txt">WhatsApp</span></a><button type="button" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><span></span></button></div>
 </div>
-<div class="menu-movil" id="menu-movil" hidden><nav aria-label="Menú"><a href="#tortas">Tortas</a><a href="#sabores-fotos">Sabores</a><a href="#cotiza">Cotiza</a><a href="#vitrina">Vitrina</a><a href="#cafe">Café</a><a href="#nosotros">Nosotros</a><a href="#visitanos">Visítanos</a></nav><a class="btn btn-cafe" href="#cotiza">Cotizar mi torta</a></div>
+<div class="menu-movil" id="menu-movil" hidden><nav aria-label="Menú"><a href="#">Inicio</a><details><summary>Tortas a pedido</summary><div><a href="#tortas">Tortas personalizadas</a><a href="#sabores-fotos">Nuestros sabores</a><a href="#cotiza">Cotiza tu torta</a><a href="#encargar">Cómo encargar</a></div></details><details><summary>Panadería y pastelería</summary><div><a href="#vitrina">La vitrina del día</a><a href="#obrador">Así hacemos el pan</a><a href="#videos">Recién hecho, en video</a></div></details><a href="#cafe">Café para llevar</a><details><summary>Nosotros</summary><div><a href="#nosotros">Quiénes somos</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas frecuentes</a></div></details><a href="#visitanos">Contacto y ubicación</a></nav><a class="btn btn-cafe" href="#cotiza">Cotizar mi torta</a></div>
 </header>
 
 <main>
 <section class="hero" aria-label="Portada">
   <div class="wrap">
-    <div>
-      <span class="ojo">Panadería &amp; Pastelería · Puente Alto</span>
-      <h1>Tu torta, <em>como la imaginas</em></h1>
-      <p class="lead">Personajes, temáticas, hobbies o la frase que quieras: hacemos tu torta decorada a tu gusto. Y todos los días, pan recién horneado, tartaletas, kuchen y berlines.</p>
-      <div class="acciones">
-        <a class="btn btn-cafe" href="#cotiza">Cotizar mi torta</a>
-        <a class="btn btn-wa" href="https://wa.me/56987037364?text=Hola%20Los%20Avellanos%2C%20quiero%20encargar%20una%20torta." target="_blank" rel="noopener">Encargar por WhatsApp</a>
-      </div>
-      <div class="datos-h"><div><b>4,4 ★</b>158 opiniones en Google</div><div><b>16</b>sabores de torta</div><div><b>8:00</b>abrimos todos los días</div></div>
+    <span class="ojo">Panadería &amp; Pastelería · Puente Alto</span>
+    <h1>Tu torta, <em>como la imaginas</em></h1>
+    <p class="lead">Tortas personalizadas a pedido y panadería artesanal recién horneada, todos los días.</p>
+    <div class="acciones">
+      <a class="btn btn-rosa" href="#tortas">Encarga tu torta personalizada <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ln" href="#vitrina">Conoce nuestra panadería y pastelería <span aria-hidden="true">→</span></a>
     </div>
-    <div class="collage">
-      <div class="sello"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="circ" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text><textPath href="#circ">tortas personalizadas · los avellanos · </textPath></text></svg><div><small>desde</small><b>$22.000</b><small>15 personas</small></div></div>
-      <figure class="f c1"><img src="assets/fachada.jpg" alt="Fachada de Panadería y Pastelería Los Avellanos en Av. Paseo Pie Andino, Puente Alto" style="object-position:30% 50%"></figure>
-      <figure class="f c2"><video src="assets/g/v-tortas.mp4" poster="assets/g/v-tortas.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Video de una torta personalizada"></video></figure>
-      <figure class="f c3"><img src="assets/g/torta-f1.jpg" alt="Torta temática de Fórmula 1"></figure>
+    <div class="h-fotos">
+      <a href="#tortas"><video src="assets/g/v-tortas.mp4" poster="assets/g/v-tortas.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Video de una torta personalizada"></video><span>Tortas a pedido</span></a>
+      <a href="#vitrina"><img src="assets/g/hero-berlines.jpg" alt="Berlines recién hechos en la vitrina de Los Avellanos"><span>Panadería y pastelería</span></a>
     </div>
   </div>
 </section>
+<nav class="cats" aria-label="Lo que hacemos"><div class="wrap">
+  <a href="#sabores-fotos"><img src="assets/g/cat-tortas.jpg" alt="" loading="lazy"><span>Tortas y sabores</span></a>
+  <a href="#obrador"><img src="assets/g/cat-panes.jpg" alt="" loading="lazy"><span>Panes artesanales</span></a>
+  <a href="#vitrina"><img src="assets/g/cat-empanadas.jpg" alt="" loading="lazy"><span>Empanadas de horno</span></a>
+  <a href="#vitrina"><img src="assets/g/cat-pasteleria.jpg" alt="" loading="lazy"><span>Pastelería y repostería</span></a>
+  <a href="#cafe"><img src="assets/g/cat-cafe.jpg" alt="" loading="lazy"><span>Café y acompañamientos</span></a>
+</div></nav>
+<ul class="confia wrap" aria-label="Cómo trabajamos">
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Encargos con 3 días de anticipación</li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10M8 17h8l1-6a4 4 0 0 0-2-7.5A4 4 0 0 0 12 2a4 4 0 0 0-3 1.5A4 4 0 0 0 7 11z"/></svg>Elaboración propia, en nuestra cuadra</li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13c0-4 3.6-7 8-7s8 3 8 7v5H4z"/><path d="M9 9l1 3M14 9l-1 3"/></svg>Pan recién horneado cada día</li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Retiro en el local, Puente Alto</li>
+</ul>
 <div class="cinta" aria-hidden="true"><div class="mov"><span>Trufa manjar</span><span>Hojarasca frambuesa</span><span>Tres leches</span><span>Cuatro leches</span><span>Selva negra</span><span>Panqueque naranja</span><span>Milhojas</span><span>Sacher</span><span>Amapola</span><span>Holandesa</span><span>Trufa manjar</span><span>Hojarasca frambuesa</span><span>Tres leches</span><span>Cuatro leches</span><span>Selva negra</span><span>Panqueque naranja</span><span>Milhojas</span><span>Sacher</span><span>Amapola</span><span>Holandesa</span></div></div>
-
-<section class="reels" aria-label="Videos">
-  <div class="wrap">
-    <div class="cab"><span class="ojo">Lo rico de hoy</span><h2>Recién hecho, <em>en video</em></h2><p>Así se ve lo que sale cada día de nuestra cocina. Todo de nuestro Instagram, <a href="https://www.instagram.com/los.avellanos/" target="_blank" rel="noopener">@los.avellanos</a>.</p></div>
-    <div class="tira">
-      <figure class="reel"><span class="vivo">● Tortas</span><video src="assets/g/v-tortas.mp4" poster="assets/g/v-tortas.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Tortas 100% personalizadas<small>Con tu imagen favorita y frases especiales</small></figcaption></figure>
-      <figure class="reel"><span class="vivo">● Con tu frase</span><video src="assets/g/v-abuelita.mp4" poster="assets/g/v-abuelita.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Feliz cumple, abuelita<small>Escribimos la frase que quieras</small></figcaption></figure>
-      <figure class="reel"><span class="vivo">● Con tu foto</span><video src="assets/g/v-mamita.mp4" poster="assets/g/v-mamita.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Tu foto en la torta<small>Imagen comestible en lámina de arroz</small></figcaption></figure>
-      <figure class="reel"><span class="vivo">● Diseños</span><video src="assets/g/v-leopardo.mp4" poster="assets/g/v-leopardo.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Diseños que se lucen<small>Animal print, flores y colores a elección</small></figcaption></figure>
-      <figure class="reel"><span class="vivo">● Vitrina</span><video src="assets/g/v-vitrina.mp4" poster="assets/g/v-vitrina.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Postres del día<small>Tres leches, cheesecake y pie de limón</small></figcaption></figure>
-      <figure class="reel"><span class="vivo">● Clásicas</span><video src="assets/g/v-trozos.mp4" poster="assets/g/v-trozos.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Trufa, manjar y chocolate<small>Nuestras tortas de siempre</small></figcaption></figure>
-      <figure class="reel"><span class="vivo">● Masas dulces</span><video src="assets/g/v-muffins.mp4" poster="assets/g/v-muffins.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Muffins recién horneados<small>Para el desayuno o la once</small></figcaption></figure>
-      <figure class="reel"><span class="vivo">● Pastelería</span><video src="assets/g/v-tartas.mp4" poster="assets/g/v-tartas.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Todo fresquito hoy<small>Tartas y kuchen para endulzar tu día</small></figcaption></figure>
-      <figure class="reel"><span class="vivo">● Postres</span><video src="assets/g/v-postres.mp4" poster="assets/g/v-postres.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Frutos rojos<small>Tartas y cheesecake</small></figcaption></figure>
-      <figure class="reel"><span class="vivo">● Panadería</span><video src="assets/g/v-pan.mp4" poster="assets/g/v-pan.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Pan de todos los días<small>Marraqueta, hallulla y ciabatta</small></figcaption></figure>
-      <figure class="reel"><span class="vivo">● Masas dulces</span><video src="assets/g/v-rico.mp4" poster="assets/g/v-rico.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Lo rico de hoy<small>Masas dulces recién horneadas</small></figcaption></figure>
-    </div>
-  </div>
-</section>
 
 <section id="tortas">
   <div class="wrap">
-    <div class="cab"><span class="ojo">Tortas a tu medida</span><h2>Tú lo imaginas, <em>nosotros lo hacemos</em></h2><p>Cuéntanos tu idea: el personaje, la temática, los colores o ese diseño especial que tienes en mente. Toca una foto para verla en grande.</p></div>
+    <div class="cab"><span class="ojo">Tortas a pedido</span><h2>Tú lo imaginas, <em>nosotros lo hacemos</em></h2><p>Cuéntanos tu idea: el personaje, la temática, los colores o ese diseño especial que tienes en mente. Toca una foto para verla en grande.</p></div>
     <div class="filtros" role="group" aria-label="Filtrar tortas"><button type="button" data-f="todas" aria-pressed="true">Todas</button><button type="button" data-f="foto" aria-pressed="false">Con foto</button><button type="button" data-f="frase" aria-pressed="false">Con frase</button><button type="button" data-f="tema" aria-pressed="false">Temáticas</button><button type="button" data-f="clasica" aria-pressed="false">Clásicas</button></div>
     <div class="bento">
       <figure data-c="tema" class="g-a"><img src="assets/g/torta-f1.jpg" alt="Torta temática de Fórmula 1 con nombre Daniel" loading="lazy"><figcaption>Temática Fórmula 1</figcaption></figure>
@@ -468,7 +499,7 @@ footer a{color:var(--rosa)}
 
 <section id="vitrina">
   <div class="wrap">
-    <div class="cab"><span class="ojo">La vitrina</span><h2>Para la once, <em>todos los días</em></h2><p>Lo que encuentras en nuestro local. Las variedades cambian según el día: pregúntanos por WhatsApp qué hay hoy.</p></div>
+    <div class="cab"><span class="ojo">Panadería y pastelería</span><h2>Para la once, <em>todos los días</em></h2><p>Lo que encuentras en nuestro local. Las variedades cambian según el día: pregúntanos por WhatsApp qué hay hoy.</p></div>
     <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="pas">Pastelería</button><button role="tab" aria-selected="false" data-tab="pan">Panadería</button></div>
     <div class="vitrina" data-panel="pas">
       <article class="prod"><img src="assets/g/tartaletas.jpg" alt="Tartaletas de fruta" loading="lazy"><div><b>Tartaletas</b><p>De frutas, individuales y familiares.</p></div></article>
@@ -522,6 +553,25 @@ footer a{color:var(--rosa)}
   </div>
 </section>
 
+<section class="reels" id="videos" aria-label="Videos">
+  <div class="wrap">
+    <div class="cab"><span class="ojo">Lo rico de hoy</span><h2>Recién hecho, <em>en video</em></h2><p>Así se ve lo que sale cada día de nuestra cocina. Todo de nuestro Instagram, <a href="https://www.instagram.com/los.avellanos/" target="_blank" rel="noopener">@los.avellanos</a>.</p></div>
+    <div class="tira">
+      <figure class="reel"><span class="vivo">● Tortas</span><video src="assets/g/v-tortas.mp4" poster="assets/g/v-tortas.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Tortas 100% personalizadas<small>Con tu imagen favorita y frases especiales</small></figcaption></figure>
+      <figure class="reel"><span class="vivo">● Con tu frase</span><video src="assets/g/v-abuelita.mp4" poster="assets/g/v-abuelita.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Feliz cumple, abuelita<small>Escribimos la frase que quieras</small></figcaption></figure>
+      <figure class="reel"><span class="vivo">● Con tu foto</span><video src="assets/g/v-mamita.mp4" poster="assets/g/v-mamita.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Tu foto en la torta<small>Imagen comestible en lámina de arroz</small></figcaption></figure>
+      <figure class="reel"><span class="vivo">● Diseños</span><video src="assets/g/v-leopardo.mp4" poster="assets/g/v-leopardo.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Diseños que se lucen<small>Animal print, flores y colores a elección</small></figcaption></figure>
+      <figure class="reel"><span class="vivo">● Vitrina</span><video src="assets/g/v-vitrina.mp4" poster="assets/g/v-vitrina.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Postres del día<small>Tres leches, cheesecake y pie de limón</small></figcaption></figure>
+      <figure class="reel"><span class="vivo">● Clásicas</span><video src="assets/g/v-trozos.mp4" poster="assets/g/v-trozos.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Trufa, manjar y chocolate<small>Nuestras tortas de siempre</small></figcaption></figure>
+      <figure class="reel"><span class="vivo">● Masas dulces</span><video src="assets/g/v-muffins.mp4" poster="assets/g/v-muffins.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Muffins recién horneados<small>Para el desayuno o la once</small></figcaption></figure>
+      <figure class="reel"><span class="vivo">● Pastelería</span><video src="assets/g/v-tartas.mp4" poster="assets/g/v-tartas.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Todo fresquito hoy<small>Tartas y kuchen para endulzar tu día</small></figcaption></figure>
+      <figure class="reel"><span class="vivo">● Postres</span><video src="assets/g/v-postres.mp4" poster="assets/g/v-postres.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Frutos rojos<small>Tartas y cheesecake</small></figcaption></figure>
+      <figure class="reel"><span class="vivo">● Panadería</span><video src="assets/g/v-pan.mp4" poster="assets/g/v-pan.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Pan de todos los días<small>Marraqueta, hallulla y ciabatta</small></figcaption></figure>
+      <figure class="reel"><span class="vivo">● Masas dulces</span><video src="assets/g/v-rico.mp4" poster="assets/g/v-rico.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Lo rico de hoy<small>Masas dulces recién horneadas</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="nosotros" class="equipo">
   <div class="wrap eq">
     <div class="eq-fotos">
@@ -541,7 +591,8 @@ footer a{color:var(--rosa)}
 <section id="opiniones">
   <div class="wrap">
     <div class="cab"><span class="ojo">Opiniones en Google</span><h2>Lo que dicen <em>en el barrio</em></h2></div>
-    <div class="nota-g"><b>4,4</b><div><div style="color:var(--oro);letter-spacing:2px">★★★★☆</div><small style="color:var(--gris)">158 opiniones en Google</small></div></div>
+    <div class="datos-h"><div><b>4,4 ★</b>158 opiniones en Google</div><div><b>16</b>sabores de torta</div><div><b>8:00</b>abrimos todos los días</div></div>
+    <div class="nota-g" hidden><b>4,4</b><div><div style="color:var(--oro);letter-spacing:2px">★★★★☆</div><small style="color:var(--gris)">158 opiniones en Google</small></div></div>
     <div class="ops">
       <article class="op"><div class="est">★★★★★</div><p>El pan más rico del barrio y siempre tienen de todo.</p><small>Felipe B.</small></article>
       <article class="op"><div class="est">★★★★☆</div><p>Exquisitos panes… Un deleite la marraqueta crujiente calentita… Y las niñas que atienden un amor.</p><small>Carolina P.</small></article>
