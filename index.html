@@ -31,7 +31,8 @@
 --bg:#fffaf6;--surface:#f6e7e9;--text:#2b1d17;--muted:#7b6a63;--accent:#985364;--line:#ecdcd6;--font:Inter,system-ui,sans-serif;--display:Fraunces,Georgia,serif;--asis-radius:20px;--asis-tone:#5c3d31}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+section[id]{scroll-margin-top:68px}
 img,video{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;letter-spacing:-.015em;font-weight:700}
@@ -56,6 +57,23 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;letter-spacing:-.01
 .nav a:hover:after{right:0}
 .top .btn{padding:10px 16px;font-size:14px}
 @media(max-width:900px){.nav{display:none}}
+/* menú de celular */
+.menu-btn{display:none;width:46px;height:46px;border:1.5px solid var(--linea);border-radius:14px;background:#fff;cursor:pointer;align-items:center;justify-content:center;flex:none}
+.menu-btn span{display:block;position:relative;width:20px;height:2px;border-radius:2px;background:var(--cafe2);transition:background .2s}
+.menu-btn span:before,.menu-btn span:after{content:"";position:absolute;left:0;width:20px;height:2px;border-radius:2px;background:var(--cafe2);transition:transform .25s}
+.menu-btn span:before{top:-6px}.menu-btn span:after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span:before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:after{transform:translateY(-6px) rotate(-45deg)}
+.top .lado{display:flex;align-items:center;gap:10px}
+.menu-movil{position:absolute;left:0;right:0;top:100%;background:var(--crema);border-bottom:1px solid var(--linea);box-shadow:0 24px 40px -24px rgba(58,36,28,.45);max-height:calc(100vh - 68px);overflow-y:auto}
+.menu-movil nav{display:flex;flex-direction:column;padding:6px 16px 18px}
+.menu-movil nav a{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--cafe2);text-decoration:none;border-bottom:1px solid var(--linea)}
+.menu-movil nav a:after{content:"›";font-family:Inter,sans-serif;font-size:22px;color:var(--rosa-o)}
+.menu-movil .btn{margin:18px 16px 4px;justify-content:center;display:flex}
+@media(max-width:900px){.menu-btn{display:inline-flex}}
+@media(max-width:480px){.top .wa-txt{display:none}.top .btn-wa{padding:11px}.marca small{display:none}}
+@media(min-width:901px){.menu-movil{display:none!important}}
 /* portada */
 .hero{position:relative;padding:56px 0 70px;overflow:hidden}
 .hero:before{content:"";position:absolute;width:720px;height:720px;right:-220px;top:-260px;border-radius:50%;background:radial-gradient(circle,var(--rosa2) 0,rgba(246,231,233,0) 68%);z-index:0}
@@ -329,8 +347,10 @@ footer a{color:var(--rosa)}
 <header class="top"><div class="wrap">
   <a class="marca" href="#"><img src="assets/logo.jpg" alt="Logo Los Avellanos"><div><b>Los Avellanos</b><small>Panadería &amp; Pastelería</small></div></a>
   <nav class="nav" aria-label="Secciones"><a href="#tortas">Tortas</a><a href="#sabores-fotos">Sabores</a><a href="#cotiza">Cotiza</a><a href="#vitrina">Vitrina</a><a href="#cafe">Café</a><a href="#nosotros">Nosotros</a><a href="#visitanos">Visítanos</a></nav>
-  <a class="btn btn-wa" href="https://wa.me/56987037364?text=Hola%20Los%20Avellanos%2C%20vi%20su%20p%C3%A1gina%20web." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>
-</div></header>
+  <div class="lado"><a class="btn btn-wa" aria-label="Escríbenos por WhatsApp" href="https://wa.me/56987037364?text=Hola%20Los%20Avellanos%2C%20vi%20su%20p%C3%A1gina%20web." target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span class="wa-txt">WhatsApp</span></a><button type="button" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><span></span></button></div>
+</div>
+<div class="menu-movil" id="menu-movil" hidden><nav aria-label="Menú"><a href="#tortas">Tortas</a><a href="#sabores-fotos">Sabores</a><a href="#cotiza">Cotiza</a><a href="#vitrina">Vitrina</a><a href="#cafe">Café</a><a href="#nosotros">Nosotros</a><a href="#visitanos">Visítanos</a></nav><a class="btn btn-cafe" href="#cotiza">Cotizar mi torta</a></div>
+</header>
 
 <main>
 <section class="hero" aria-label="Portada">
@@ -653,6 +673,15 @@ d.onclick=function(e){var r=e.target.dataset&&e.target.dataset.r;if(!r)return;gu
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var el=e.target, sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0; el.style.transitionDelay=Math.min(sib%4,3)*70+"ms"; el.classList.add("in"); io.unobserve(el);} }); },{rootMargin:"0px 0px -6% 0px"});
   els.forEach(function(el){ io.observe(el); });
 })();
+</script>
+<script>
+(function(){var b=document.querySelector(".menu-btn"),m=document.getElementById("menu-movil");if(!b||!m)return;
+function abre(si){m.hidden=!si;b.setAttribute("aria-expanded",si?"true":"false");b.setAttribute("aria-label",si?"Cerrar menú":"Abrir menú")}
+b.onclick=function(e){e.stopPropagation();abre(m.hidden)};
+m.addEventListener("click",function(e){if(e.target.closest("a"))abre(false)});
+document.addEventListener("click",function(e){if(!m.hidden&&!m.contains(e.target))abre(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden){abre(false);b.focus()}});
+addEventListener("resize",function(){if(innerWidth>900&&!m.hidden)abre(false)});})();
 </script>
 </body>
 </html>
