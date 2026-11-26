@@ -682,7 +682,7 @@ document.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function()
 document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){var f=b.dataset.f,bn=document.querySelector(".bento");document.querySelectorAll("[data-f]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});bn.classList.toggle("filtrado",f!=="todas");bn.querySelectorAll("figure").forEach(function(g){g.hidden=f!=="todas"&&g.dataset.c!==f})}});
 document.querySelectorAll(".bento img,.prod img,.combos img").forEach(function(i){i.onclick=function(){var v=document.createElement("div");v.className="visor";v.innerHTML='<img src="'+i.src+'" alt="'+i.alt+'"><button type="button" aria-label="Cerrar">×</button>';v.onclick=function(e){if(e.target!==v.querySelector("img"))v.remove()};document.body.appendChild(v)}});
 var red=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if("IntersectionObserver"in window&&!red){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.preload="auto";v.play().catch(function(){})}else v.pause()})},{threshold:.4});document.querySelectorAll("video[data-auto]").forEach(function(v){io.observe(v)})}
+if("IntersectionObserver"in window&&!red){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play().catch(function(){})}else v.pause()})},{threshold:.4});document.querySelectorAll("video[data-auto]").forEach(function(v){io.observe(v)})}
 })();
 </script>
 <link rel="stylesheet" href="asistente.css">
